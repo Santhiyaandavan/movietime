@@ -3,22 +3,17 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package movieticket_swingproject;
+
 import java.sql.Connection;
-import java.sql.DriverManager;
+import java.sql.SQLException;
+
 /**
  *
  * @author Admin
  */
 public class addmovieconnection {
-    public static Connection getConnection() {
-Connection con = null;
-try {
-Class.forName("com.mysql.cj.jdbc.Driver");
-con = DriverManager.getConnection("jdbc:mysql://localhost:3306/moviedb", "root", "yourpassword");
-} catch (Exception e) {
-System.out.println(e);
-}
-return con;
-}
-    
+
+    public static Connection getConnection() throws SQLException {
+        return connection.getConnection();
+    }
 }

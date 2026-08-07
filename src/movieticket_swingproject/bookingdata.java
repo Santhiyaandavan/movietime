@@ -174,6 +174,9 @@ PreparedStatement ps;
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
+                if (!AdminAuth.promptAndVerify(null)) {
+                    return;
+                }
                 new bookingdata().setVisible(true);
             }
         });

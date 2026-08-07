@@ -244,8 +244,8 @@ public class deletemovie extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        String s=moviename.getText();
-        System.out.println(s);
+        String s=Validate.text(this, "Movie name", moviename.getText());
+        if (s==null) { return; }
         
        PreparedStatement ps;
         ResultSet rs;
@@ -288,7 +288,8 @@ public class deletemovie extends javax.swing.JFrame {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
 
-        String s=moviename.getText();
+        String s=Validate.text(this, "Movie name", moviename.getText());
+        if (s==null) { return; }
         int a=JOptionPane.showConfirmDialog(null, "do you want to delete..?","SELECT",JOptionPane.YES_NO_CANCEL_OPTION);
         
         
@@ -353,6 +354,9 @@ public class deletemovie extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
+                if (!AdminAuth.promptAndVerify(null)) {
+                    return;
+                }
                 new deletemovie().setVisible(true);
             }
         });

@@ -5,24 +5,15 @@
 package movieticket_swingproject;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
+import java.sql.SQLException;
 
 /**
  *
  * @author Admin
  */
 public class connection2 {
-     public static Connection getConnection(){
-      Connection con=null;
-        try{
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            con=DriverManager.getConnection("jdbc:mysql://localhost/movie","root","santhiya");
-        }
-        catch(Exception ex){
-            System.out.println(ex);
-        }
-      return con;
-      
-  }
-    
+
+    public static Connection getConnection() throws SQLException {
+        return connection.getConnection();
+    }
 }

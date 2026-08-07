@@ -237,20 +237,17 @@ public class bookticktes extends javax.swing.JFrame {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
         
-        String username=name.getText();
-        System.out.println(username);
-        
-        String moviename=movie.getSelectedItem().toString();
-        System.out.println(moviename);
-        
-         String date1=date.getSelectedItem().toString();
-        System.out.println(date1);
-        
-         String time1=time.getSelectedItem().toString();
-        System.out.println(time1);
-        
-         String bookseats=seats.getText();
-        System.out.println(bookseats);
+        String username=Validate.text(this, "Name", name.getText());
+        if (username==null) { return; }
+        String moviename=Validate.text(this, "Movie", String.valueOf(movie.getSelectedItem()));
+        if (moviename==null) { return; }
+        String date1=Validate.date(this, "Date", String.valueOf(date.getSelectedItem()));
+        if (date1==null) { return; }
+        String time1=Validate.time(this, "Time", String.valueOf(time.getSelectedItem()));
+        if (time1==null) { return; }
+        int seatCount=Validate.seats(this, seats.getText());
+        if (seatCount<1) { return; }
+        String bookseats=String.valueOf(seatCount);
         
        PreparedStatement ps;
        String query="insert into bookticket(Name,Movie,Date,Time,Book_Seats) values(?,?,?,?,?)";
