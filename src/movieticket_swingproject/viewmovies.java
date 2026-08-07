@@ -4,8 +4,10 @@
  */
 package movieticket_swingproject;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import net.proteanit.sql.DbUtils;
 
 /**
@@ -125,16 +127,14 @@ public class viewmovies extends javax.swing.JFrame {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
 
-       PreparedStatement ps;
-        ResultSet rs;
         String query="Select * from movies";
-        try{
-            ps=connection2.getConnection().prepareStatement(query);
-            rs=ps.executeQuery();
+        try(Connection con=connection2.getConnection();
+            PreparedStatement ps=con.prepareStatement(query);
+            ResultSet rs=ps.executeQuery()){
              details.setModel(DbUtils.resultSetToTableModel(rs));
         }
-        catch(Exception ex){
-            System.out.println(ex);
+        catch(SQLException ex){
+            errorhandler.report(this, "Could not load the movies", ex);
         }
 
         // TODO add your handling code here:

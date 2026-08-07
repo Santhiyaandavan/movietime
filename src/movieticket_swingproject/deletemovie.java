@@ -4,8 +4,10 @@
  */
 package movieticket_swingproject;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import javax.swing.JOptionPane;
 
 /**
@@ -247,15 +249,13 @@ public class deletemovie extends javax.swing.JFrame {
         String s=moviename.getText();
         System.out.println(s);
         
-       PreparedStatement ps;
-        ResultSet rs;
+        String query= "select* from movies where title=?";
         
-        try{
-            String query= "select* from movies where title=?";
-            ps=connection2.getConnection().prepareStatement(query);
+        try(Connection con=connection2.getConnection();
+            PreparedStatement ps=con.prepareStatement(query)){
             
             ps.setString(1, s);
-            rs=ps.executeQuery();
+            ResultSet rs=ps.executeQuery();
             if(rs.next()){
                 
                 title.setText(rs.getString(2));
@@ -273,8 +273,8 @@ public class deletemovie extends javax.swing.JFrame {
             
             
         }
-        catch(Exception e){
-            System.out.println(e);
+        catch(SQLException e){
+            errorhandler.report(this, "Could not load the movie details", e);
         }
         
 
@@ -292,12 +292,10 @@ public class deletemovie extends javax.swing.JFrame {
         int a=JOptionPane.showConfirmDialog(null, "do you want to delete..?","SELECT",JOptionPane.YES_NO_CANCEL_OPTION);
         
         
-        PreparedStatement ps;
-         
          if(a==0){
              String query="DELETE FROM movies WHERE title=?";
-             try{ 
-                 ps=connection2.getConnection().prepareStatement(query);
+             try(Connection con=connection2.getConnection();
+                 PreparedStatement ps=con.prepareStatement(query)){ 
                  ps.setString(1,s);
                  if(ps.executeUpdate()>0){
                      JOptionPane.showMessageDialog(null, "Successfully Deleted ");
@@ -307,9 +305,9 @@ public class deletemovie extends javax.swing.JFrame {
                  }
                  
              }
-             catch(Exception ex){
+             catch(SQLException ex){
                  
-                 System.out.println(ex);
+                 errorhandler.report(this, "Could not delete the movie", ex);
              
              }}
         // TODO add your handling code here:

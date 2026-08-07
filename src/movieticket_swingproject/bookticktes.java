@@ -4,7 +4,9 @@
  */
 package movieticket_swingproject;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import javax.swing.JOptionPane;
 
 /**
@@ -252,11 +254,10 @@ public class bookticktes extends javax.swing.JFrame {
          String bookseats=seats.getText();
         System.out.println(bookseats);
         
-       PreparedStatement ps;
        String query="insert into bookticket(Name,Movie,Date,Time,Book_Seats) values(?,?,?,?,?)";
        
-       try{
-           ps=connection2.getConnection().prepareStatement(query);
+       try(Connection con=connection2.getConnection();
+           PreparedStatement ps=con.prepareStatement(query)){
            ps.setString(1, username);
             ps.setString(2, moviename);
              ps.setString(3, date1);
@@ -270,10 +271,13 @@ public class bookticktes extends javax.swing.JFrame {
 
     this.dispose();
                   }
+              else{
+                      JOptionPane.showMessageDialog(null, "Your Ticket Was Not Booked");
+                  }
            
        }
-       catch(Exception ex){
-           System.out.println(ex);
+       catch(SQLException ex){
+           errorhandler.report(this, "Could not book the ticket", ex);
                    
        }
        
