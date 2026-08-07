@@ -216,8 +216,8 @@ public class updatemovie extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
      
-        String s=moviename.getText();
-        System.out.println(s);
+        String s=Validate.text(this, "Movie name", moviename.getText());
+        if (s==null) { return; }
         
        PreparedStatement ps;
         ResultSet rs;
@@ -264,13 +264,20 @@ public class updatemovie extends javax.swing.JFrame {
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
         
-        String t=title.getText();
-        String g=genre.getText();
-         String l=language.getText();
-         String d=duration.getText();
-         String d1=date.getText();
-         String t1=time.getText();
-          String s=screen.getText();
+        String t=Validate.text(this, "Title", title.getText());
+        if (t==null) { return; }
+        String g=Validate.text(this, "Genre", genre.getText());
+        if (g==null) { return; }
+        String l=Validate.text(this, "Language", language.getText());
+        if (l==null) { return; }
+        String d=Validate.text(this, "Duration", duration.getText());
+        if (d==null) { return; }
+        String d1=Validate.date(this, "Date", date.getText());
+        if (d1==null) { return; }
+        String t1=Validate.time(this, "Time", time.getText());
+        if (t1==null) { return; }
+        String s=Validate.text(this, "Screen", screen.getText());
+        if (s==null) { return; }
           
            PreparedStatement ps;
            String query="update movies set title=?,genre=?,language=?,duration=?,date=?,time=?,screen=? where title=?";
@@ -346,6 +353,9 @@ public class updatemovie extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
+                if (!AdminAuth.promptAndVerify(null)) {
+                    return;
+                }
                 new updatemovie().setVisible(true);
             }
         });

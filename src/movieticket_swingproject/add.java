@@ -238,26 +238,20 @@ public class add extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
-        String title1=title.getText();
-        System.out.println(title1);
-        
-        String genre1=genre.getText();
-        System.out.println(genre1);
-        
-        String language1=language.getText();
-        System.out.println(language1);
-        
-        String duration1=duration.getText();
-        System.out.println(duration1);
-        
-        String date1=date.getText();
-        System.out.println(date1);
-        
-        String time1=time.getText();
-        System.out.println(time1);
-        
-        String screen1=screen.getSelectedItem().toString();
-        System.out.println(screen1);
+        String title1=Validate.text(this, "Title", title.getText());
+        if (title1==null) { return; }
+        String genre1=Validate.text(this, "Genre", genre.getText());
+        if (genre1==null) { return; }
+        String language1=Validate.text(this, "Language", language.getText());
+        if (language1==null) { return; }
+        String duration1=Validate.text(this, "Duration", duration.getText());
+        if (duration1==null) { return; }
+        String date1=Validate.date(this, "Date", date.getText());
+        if (date1==null) { return; }
+        String time1=Validate.time(this, "Time", time.getText());
+        if (time1==null) { return; }
+        String screen1=Validate.text(this, "Screen", String.valueOf(screen.getSelectedItem()));
+        if (screen1==null) { return; }
         
         PreparedStatement ps;
         String query="insert into movies(title,genre,language,duration,date,time,screen) values(?,?,?,?,?,?,?)";
@@ -335,6 +329,9 @@ public class add extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
+                if (!AdminAuth.promptAndVerify(null)) {
+                    return;
+                }
                 new add().setVisible(true);
             }
         });

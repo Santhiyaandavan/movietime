@@ -301,6 +301,9 @@ public class admin extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
+                if (!AdminAuth.promptAndVerify(null)) {
+                    return;
+                }
                 new admin().setVisible(true);
             }
         });

@@ -1,0 +1,9 @@
+# Build output
+build/
+dist/
+
+# Local IDE state and machine-specific paths
+nbproject/private/
+
+# Local credentials — never commit
+movietime.properties

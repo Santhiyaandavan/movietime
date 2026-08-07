@@ -1,0 +1,9 @@
+# Copy to movietime.properties (git-ignored) or supply these as environment
+# variables: DB_URL, DB_USER, DB_PASSWORD, ADMIN_PASSWORD_SALT, ADMIN_PASSWORD_HASH.
+db.url=jdbc:mysql://localhost:3306/movie?useSSL=true&requireSSL=false
+db.user=movietime_app
+db.password=
+
+# Generate with: java movieticket_swingproject.AdminAuth <password>
+admin.password.salt=
+admin.password.hash=
