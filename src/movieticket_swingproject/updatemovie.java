@@ -4,9 +4,6 @@
  */
 package movieticket_swingproject;
 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import javax.swing.JOptionPane;
 
 /**
  *
@@ -219,34 +216,18 @@ public class updatemovie extends javax.swing.JFrame {
         String s=moviename.getText();
         System.out.println(s);
         
-       PreparedStatement ps;
-        ResultSet rs;
-        
-        try{
-            String query= "select* from movies where title=?";
-            ps=connection2.getConnection().prepareStatement(query);
-            
-            ps.setString(1, s);
-            rs=ps.executeQuery();
-            if(rs.next()){
-                
-                title.setText(rs.getString(2));
-                 genre.setText(rs.getString(3));
-                  language.setText(rs.getString(4));
-                   duration.setText(rs.getString(5));
-                   date.setText(rs.getString(6));
-                  time.setText(rs.getString(7));
-                  screen.setText(rs.getString(8));
-
-            }
-            else{
-                JOptionPane.showMessageDialog(null, "roll number is invaild");
-            }
-            
-            
+        String[] movie=MovieDao.findByTitle(s);
+        if(movie!=null){
+            title.setText(movie[0]);
+            genre.setText(movie[1]);
+            language.setText(movie[2]);
+            duration.setText(movie[3]);
+            date.setText(movie[4]);
+            time.setText(movie[5]);
+            screen.setText(movie[6]);
         }
-        catch(Exception e){
-            System.out.println(e);
+        else{
+            Ui.info("roll number is invaild");
         }
         
 
@@ -272,30 +253,11 @@ public class updatemovie extends javax.swing.JFrame {
          String t1=time.getText();
           String s=screen.getText();
           
-           PreparedStatement ps;
-           String query="update movies set title=?,genre=?,language=?,duration=?,date=?,time=?,screen=? where title=?";
-           
-            try{
-                ps=connection2.getConnection().prepareStatement(query);
-                ps.setString(1, t);
-                ps.setString(2, g);
-                ps.setString(3, l);
-                ps.setString(4, d);
-                ps.setString(5, d1);
-                
-                ps.setString(6,t1);
-                ps.setString(7, s);
-                ps.setString(8, t);
-                
-                if(ps.executeUpdate()>0){
-                    JOptionPane.showMessageDialog(null, "Successfully Updated");
-                }
-                else{
-                    JOptionPane.showMessageDialog(null, "details are not updated");
-                }
+            if(MovieDao.update(t, g, l, d, d1, t1, s)){
+                Ui.info("Successfully Updated");
             }
-            catch(Exception ex){
-                System.out.println(ex);
+            else{
+                Ui.info("details are not updated");
             }
         
     }//GEN-LAST:event_jButton2ActionPerformed
@@ -305,9 +267,7 @@ public class updatemovie extends javax.swing.JFrame {
     }//GEN-LAST:event_screenActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-         admin adminpage=new admin();
-         adminpage.setVisible(true);
-         this.dispose();
+         Ui.navigate(this, new admin());
 
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
@@ -320,35 +280,7 @@ public class updatemovie extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(updatemovie.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(updatemovie.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(updatemovie.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(updatemovie.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new updatemovie().setVisible(true);
-            }
-        });
+        Ui.launch(updatemovie.class, () -> new updatemovie());
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

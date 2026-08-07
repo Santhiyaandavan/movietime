@@ -4,8 +4,6 @@
  */
 package movieticket_swingproject;
 
-import java.sql.PreparedStatement;
-import javax.swing.JOptionPane;
 
 /**
  *
@@ -252,29 +250,15 @@ public class bookticktes extends javax.swing.JFrame {
          String bookseats=seats.getText();
         System.out.println(bookseats);
         
-       PreparedStatement ps;
-       String query="insert into bookticket(Name,Movie,Date,Time,Book_Seats) values(?,?,?,?,?)";
-       
        try{
-           ps=connection2.getConnection().prepareStatement(query);
-           ps.setString(1, username);
-            ps.setString(2, moviename);
-             ps.setString(3, date1);
-             ps.setString(4, time1);
-              ps.setString(5, bookseats);
-             
-              if(ps.executeUpdate()>0){
-                      JOptionPane.showMessageDialog(null, "Your Ticket Booking Successfully");
-                      receipt receiptpage = new receipt(username, moviename, date1, time1, bookseats);
-                        receiptpage.setVisible(true);
-
-    this.dispose();
-                  }
-           
+           String query="insert into bookticket(Name,Movie,Date,Time,Book_Seats) values(?,?,?,?,?)";
+           if(Db.update(query, username, moviename, date1, time1, bookseats)>0){
+               Ui.info("Your Ticket Booking Successfully");
+               Ui.navigate(this, new receipt(username, moviename, date1, time1, bookseats));
+           }
        }
        catch(Exception ex){
            System.out.println(ex);
-                   
        }
        
                 
@@ -300,9 +284,7 @@ public class bookticktes extends javax.swing.JFrame {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
-          home homepage=new home();
-          homepage.setVisible(true);
-          this.dispose();
+          Ui.navigate(this, new home());
         
     }//GEN-LAST:event_jButton2ActionPerformed
 
@@ -310,35 +292,7 @@ public class bookticktes extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(bookticktes.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(bookticktes.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(bookticktes.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(bookticktes.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new bookticktes().setVisible(true);
-            }
-        });
+        Ui.launch(bookticktes.class, () -> new bookticktes());
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
