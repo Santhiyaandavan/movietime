@@ -4,8 +4,10 @@
  */
 package movieticket_swingproject;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import javax.swing.JOptionPane;
 
 /**
@@ -219,15 +221,13 @@ public class updatemovie extends javax.swing.JFrame {
         String s=moviename.getText();
         System.out.println(s);
         
-       PreparedStatement ps;
-        ResultSet rs;
+        String query= "select* from movies where title=?";
         
-        try{
-            String query= "select* from movies where title=?";
-            ps=connection2.getConnection().prepareStatement(query);
+        try(Connection con=connection2.getConnection();
+            PreparedStatement ps=con.prepareStatement(query)){
             
             ps.setString(1, s);
-            rs=ps.executeQuery();
+            ResultSet rs=ps.executeQuery();
             if(rs.next()){
                 
                 title.setText(rs.getString(2));
@@ -245,8 +245,8 @@ public class updatemovie extends javax.swing.JFrame {
             
             
         }
-        catch(Exception e){
-            System.out.println(e);
+        catch(SQLException e){
+            errorhandler.report(this, "Could not load the movie details", e);
         }
         
 
@@ -272,11 +272,10 @@ public class updatemovie extends javax.swing.JFrame {
          String t1=time.getText();
           String s=screen.getText();
           
-           PreparedStatement ps;
            String query="update movies set title=?,genre=?,language=?,duration=?,date=?,time=?,screen=? where title=?";
            
-            try{
-                ps=connection2.getConnection().prepareStatement(query);
+            try(Connection con=connection2.getConnection();
+                PreparedStatement ps=con.prepareStatement(query)){
                 ps.setString(1, t);
                 ps.setString(2, g);
                 ps.setString(3, l);
@@ -294,8 +293,8 @@ public class updatemovie extends javax.swing.JFrame {
                     JOptionPane.showMessageDialog(null, "details are not updated");
                 }
             }
-            catch(Exception ex){
-                System.out.println(ex);
+            catch(SQLException ex){
+                errorhandler.report(this, "Could not update the movie", ex);
             }
         
     }//GEN-LAST:event_jButton2ActionPerformed

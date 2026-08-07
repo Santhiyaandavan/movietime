@@ -7,23 +7,19 @@ package movieticket_swingproject;
 import java.sql.SQLException;
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 /**
  *
  * @author Admin
  */
 public class connection {
-    public static Connection getConnection(){
-      Connection con=null;
+    public static Connection getConnection() throws SQLException {
         try{
             Class.forName("com.mysql.cj.jdbc.Driver");
-            con=DriverManager.getConnection("jdbc:mysql://localhost/movie","root","santhiya");
         }
-        catch(Exception ex){
-            System.out.println(ex);
+        catch(ClassNotFoundException ex){
+            throw new SQLException("MySQL JDBC driver is not on the classpath", ex);
         }
-      return con;
+      return DriverManager.getConnection("jdbc:mysql://localhost/movie","root","santhiya");
       
   }
     

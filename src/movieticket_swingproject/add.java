@@ -6,6 +6,7 @@ package movieticket_swingproject;
 
 import java.text.SimpleDateFormat;
 import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import java.sql.Connection;
 
@@ -259,12 +260,11 @@ public class add extends javax.swing.JFrame {
         String screen1=screen.getSelectedItem().toString();
         System.out.println(screen1);
         
-        PreparedStatement ps;
         String query="insert into movies(title,genre,language,duration,date,time,screen) values(?,?,?,?,?,?,?)";
        
         
-        try{
-            ps=connection2.getConnection().prepareStatement(query);
+        try(Connection con=connection2.getConnection();
+            PreparedStatement ps=con.prepareStatement(query)){
             ps.setString(1,title1);
             ps.setString(2, genre1);
              ps.setString(3, language1);
@@ -276,9 +276,12 @@ public class add extends javax.swing.JFrame {
                  JOptionPane.showMessageDialog(null, "Add Movies Successfully");
                  
              }
+             else{
+                 JOptionPane.showMessageDialog(null, "Movie was not added");
+             }
         }
-        catch(Exception e){
-            System.out.println(e);
+        catch(SQLException e){
+            errorhandler.report(this, "Could not add the movie", e);
         }
         
       

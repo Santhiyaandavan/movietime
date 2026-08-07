@@ -9,6 +9,9 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import javax.swing.SwingUtilities;
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -44,15 +47,9 @@ public class moviecard extends javax.swing.JFrame {
     }
 
     private void loadMovies() {
-        try {
-            Connection con = addmovieconnection.getConnection();
-            if (con == null) {
-                System.out.println("Connection is null.");
-                return;
-            }
-
-
-            ResultSet rs = con.prepareStatement("SELECT * FROM movies ORDER BY date ASC").executeQuery();
+        try (Connection con = addmovieconnection.getConnection();
+             PreparedStatement ps = con.prepareStatement("SELECT * FROM movies ORDER BY date ASC");
+             ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
                 String title = rs.getString("title");
                 String genre = rs.getString("genre");
@@ -63,8 +60,8 @@ public class moviecard extends javax.swing.JFrame {
                 cardPanel.add(createCard(title, genre, date, time, duration));
                 cardPanel.add(Box.createVerticalStrut(10));
             }
-        } catch (Exception e) {
-            e.printStackTrace();
+        } catch (SQLException e) {
+            errorhandler.report(this, "Could not load the movies", e);
         }
     }
 
