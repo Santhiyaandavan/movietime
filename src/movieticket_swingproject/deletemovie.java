@@ -4,8 +4,6 @@
  */
 package movieticket_swingproject;
 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import javax.swing.JOptionPane;
 
 /**
@@ -247,34 +245,18 @@ public class deletemovie extends javax.swing.JFrame {
         String s=moviename.getText();
         System.out.println(s);
         
-       PreparedStatement ps;
-        ResultSet rs;
-        
-        try{
-            String query= "select* from movies where title=?";
-            ps=connection2.getConnection().prepareStatement(query);
-            
-            ps.setString(1, s);
-            rs=ps.executeQuery();
-            if(rs.next()){
-                
-                title.setText(rs.getString(2));
-                 genre.setText(rs.getString(3));
-                  language.setText(rs.getString(4));
-                   duration.setText(rs.getString(5));
-                   date.setText(rs.getString(6));
-                  time.setText(rs.getString(7));
-                  screen.setText(rs.getString(8));
-
-            }
-            else{
-                JOptionPane.showMessageDialog(null, "roll number is invaild");
-            }
-            
-            
+        String[] movie=MovieDao.findByTitle(s);
+        if(movie!=null){
+            title.setText(movie[0]);
+            genre.setText(movie[1]);
+            language.setText(movie[2]);
+            duration.setText(movie[3]);
+            date.setText(movie[4]);
+            time.setText(movie[5]);
+            screen.setText(movie[6]);
         }
-        catch(Exception e){
-            System.out.println(e);
+        else{
+            Ui.info("roll number is invaild");
         }
         
 
@@ -292,34 +274,20 @@ public class deletemovie extends javax.swing.JFrame {
         int a=JOptionPane.showConfirmDialog(null, "do you want to delete..?","SELECT",JOptionPane.YES_NO_CANCEL_OPTION);
         
         
-        PreparedStatement ps;
-         
-         if(a==0){
-             String query="DELETE FROM movies WHERE title=?";
-             try{ 
-                 ps=connection2.getConnection().prepareStatement(query);
-                 ps.setString(1,s);
-                 if(ps.executeUpdate()>0){
-                     JOptionPane.showMessageDialog(null, "Successfully Deleted ");
-                 }
-                 else{
-                     JOptionPane.showMessageDialog(null, "details not deleted");
-                 }
-                 
-             }
-             catch(Exception ex){
-                 
-                 System.out.println(ex);
-             
-             }}
+        if(a==0){
+            if(MovieDao.delete(s)){
+                Ui.info("Successfully Deleted ");
+            }
+            else{
+                Ui.info("details not deleted");
+            }
+        }
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
 
-      admin adminpage=new admin();
-         adminpage.setVisible(true);
-         this.dispose();
+      Ui.navigate(this, new admin());
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
@@ -327,35 +295,7 @@ public class deletemovie extends javax.swing.JFrame {
      * @param args the command line arguments
      */
       public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(deletemovie.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(deletemovie.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(deletemovie.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(deletemovie.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new deletemovie().setVisible(true);
-            }
-        });
+        Ui.launch(deletemovie.class, () -> new deletemovie());
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
